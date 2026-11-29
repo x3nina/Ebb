@@ -1,0 +1,51 @@
+[gd_scene format=3 uid="uid://bmgfgtbvyhb1p"]
+
+[ext_resource type="Texture2D" uid="uid://be7cij7wpii33" path="res://assets/enemy_sprite.png" id="1_y7jog"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_y7jog"]
+atlas = ExtResource("1_y7jog")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gep6m"]
+atlas = ExtResource("1_y7jog")
+region = Rect2(0, 0, 128, 128)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ainam"]
+atlas = ExtResource("1_y7jog")
+region = Rect2(128, 0, 128, 128)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_lirxe"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_y7jog")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 5.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gep6m")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ainam")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_21f6s"]
+size = Vector2(91, 80)
+
+[node name="enemy_test" type="CharacterBody2D" unique_id=1195205679]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1084742378]
+sprite_frames = SubResource("SpriteFrames_lirxe")
+animation = &"idle"
+frame_progress = 0.83474815
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=179423823]
+position = Vector2(1, 19)
+shape = SubResource("RectangleShape2D_21f6s")

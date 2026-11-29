@@ -15,23 +15,37 @@ func add_item(item: Item) -> bool:
 			return true
 	print("inventory is full") 
 	return false
-		
+	
+func destroy_item(index: int) -> void:
+	#remove the icon from the hotbar
+	inventory_ui.remove_texture(index)
+	inventory_array[index] = null
+	
+func use_item(index: int, player: Node) -> void:
+	var item = inventory_array[index]
+	item.use(player)
+	#some items will need to be checked if they were used, before deciding to destroy them
+	destroy_item(index)
+	
+	
 	
 func drop_item(index: int, player_position: Vector2) -> void:
 	#retrive the item before delting it from the inventory
 	var item = inventory_array[index]
-	#before removing the item from the inventory, check if its already removed
-	if(inventory_array[index] != null):
-		inventory_array[index] = null
-	#remove the icon from the hotbar
-	inventory_ui.remove_texture(index)
+	destroy_item(index)
 	var item_scene = load(item.path_to_scene) as PackedScene
 	if(item_scene == null):
 		return
 	
 	var item_spawn = item_scene.instantiate()
 	#add offset so player does no immediately pick up the item
-	item_spawn.global_position = player_position + Vector2(0,-150)
+	#generate random offset 
+	var rng = RandomNumberGenerator.new()
+	rng.randomize()
+	var randomX = rng.randi_range(-80,80);
+	var randomY = rng.randi_range(-150,150);
+	
+	item_spawn.global_position = player_position + Vector2(randomX + 10,randomY + 10)
 	get_tree().current_scene.add_child(item_spawn)
 		
 

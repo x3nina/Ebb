@@ -87,13 +87,13 @@ size = Vector2(52, 69)
 z_index = 5
 collision_layer = 2
 script = ExtResource("1_g2els")
+max_hp = 100
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1849342680]
 position = Vector2(0, -62)
 sprite_frames = SubResource("SpriteFrames_5nemx")
 animation = &"idle"
 autoplay = "idle"
-frame_progress = 0.46975902
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=180343247]
 position = Vector2(0, -45.5)

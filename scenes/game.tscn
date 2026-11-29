@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://b8qqby5ebiiym" path="res://scenes/Apple.tscn" id="7_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://nuf0mx1axldv" path="res://scenes/bottle.tscn" id="8_vtaks"]
 [ext_resource type="PackedScene" uid="uid://inlud6kq2kw2" path="res://scenes/can.tscn" id="9_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://bmgfgtbvyhb1p" path="res://scenes/enemy_test.tscn" id="10_vtaks"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("3_lbhrr")
@@ -703,3 +704,6 @@ position = Vector2(785, 196)
 
 [node name="Can6" parent="." unique_id=447616634 instance=ExtResource("9_kvpfn")]
 position = Vector2(191, 315)
+
+[node name="enemy_test" parent="." unique_id=1195205679 instance=ExtResource("10_vtaks")]
+position = Vector2(851, 97)
