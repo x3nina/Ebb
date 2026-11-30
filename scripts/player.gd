@@ -47,7 +47,6 @@ func _physics_process(delta: float) -> void:
 #for mouse cooldown
 func _process(delta:float) -> void:
 	if scroll_cooldown > 0.0:
-		print(scroll_cooldown)
 		scroll_cooldown -= delta
 #handle player input (i understand InputMap now :) 
 func _input(event):
