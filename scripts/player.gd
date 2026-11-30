@@ -63,12 +63,7 @@ func _input(event):
 		if Input.is_action_just_pressed("switch_itemright"):
 			selected_slot = wrapi(selected_slot + 1, 0 , 4)
 			
-		#removed for now
-		#if Input.is_action_just_pressed("itemdrop"):
-			#var mouse_position = get_global_mouse_position()
-			#ignore input, if slot is null, otherwise game will go boom :(
-			#if(inventory.inventory_array[selected_slot] != null):
-				#inventory.throw_item(selected_slot,global_position,mouse_position);
+	
 
 func heal(amount: int) -> void:
 	print(hp)
