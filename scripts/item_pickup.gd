@@ -3,8 +3,6 @@ extends Area2D
 @onready var icon_sprite: Sprite2D = $SpriteIcon
 
 
-var nearby_body: Node2D = null
-var can_pick_up: bool = false
 
 func _ready() -> void:
 	ItemIcons.register_from_sprite(item.item_ID,icon_sprite)
@@ -13,11 +11,5 @@ func _ready() -> void:
 	
 func _on_body_entered(body: Node2D) -> void:
 	if body is CharacterBody2D:
-		can_pick_up = true
-		print("item can be picked up")
-
-
-func _on_body_exited(body: Node2D) -> void:
-	if body is CharacterBody2D:
-		can_pick_up = false
-		print("item can no longer be picked up")
+		#place holder for label
+		print("item can be picked up (PRESS F :3)")

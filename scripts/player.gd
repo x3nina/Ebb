@@ -71,10 +71,11 @@ func _input(event):
 		#if we find an item then add it to the inventory
 		for body in player_interact_zone.get_overlapping_areas():
 			if body.is_in_group("item"):
-				#if item was able to be picked up destroy the item
+				#avoid double pickups
 				if body.is_queued_for_deletion():
 					continue
 				if inventory.add_item(body.item):
+					#if item was able to be picked up destroy the item
 					body.queue_free()
 					break #add only one item at a time
 					
