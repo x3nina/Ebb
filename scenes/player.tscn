@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bttbds4ioikhr"]
 
 [ext_resource type="Script" uid="uid://oqv4bah6och" path="res://scripts/player.gd" id="1_g2els"]
+[ext_resource type="Script" uid="uid://dpsntqb7s0bjx" path="res://scripts/player_inventory.gd" id="3_dqkch"]
 [ext_resource type="Texture2D" uid="uid://c6c5i8sisfdrr" path="res://assets/player_anim_sprite.png" id="3_qhqgy"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_2w11d"]
@@ -603,4 +604,4 @@ position = Vector2(0, -45.5)
 shape = SubResource("RectangleShape2D_vphp3")
 
 [node name="Inventory" type="Node" parent="." unique_id=623885869]
-script = ExtResource("3_qhqgy")
+script = ExtResource("3_dqkch")
