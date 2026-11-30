@@ -664,44 +664,44 @@ tile_set = SubResource("TileSet_yqjtg")
 [node name="InventoryScreen" parent="User interface" unique_id=605690316 groups=["inventoryUI"] instance=ExtResource("6_p57ef")]
 position = Vector2(601, 493)
 
-[node name="Bananna2" parent="." unique_id=1722657374 instance=ExtResource("5_iywne")]
+[node name="Bananna2" parent="." unique_id=1722657374 groups=["item"] instance=ExtResource("5_iywne")]
 position = Vector2(267, 363)
 
-[node name="Bananna" parent="." unique_id=1440496427 instance=ExtResource("5_iywne")]
+[node name="Bananna" parent="." unique_id=1440496427 groups=["item"] instance=ExtResource("5_iywne")]
 position = Vector2(305, 274)
 
-[node name="Bottle2" parent="." unique_id=1723806087 instance=ExtResource("8_vtaks")]
+[node name="Bottle2" parent="." unique_id=1723806087 groups=["item"] instance=ExtResource("8_vtaks")]
 position = Vector2(610, 242)
 
-[node name="Bananna3" parent="." unique_id=115236495 instance=ExtResource("5_iywne")]
+[node name="Bananna3" parent="." unique_id=115236495 groups=["item"] instance=ExtResource("5_iywne")]
 position = Vector2(451, 159)
 
-[node name="Apple" parent="." unique_id=1493203863 instance=ExtResource("7_0tnpc")]
+[node name="Apple" parent="." unique_id=1493203863 groups=["item"] instance=ExtResource("7_0tnpc")]
 position = Vector2(561, 364)
 
-[node name="Bottle" parent="." unique_id=870878273 instance=ExtResource("8_vtaks")]
+[node name="Bottle" parent="." unique_id=870878273 groups=["item"] instance=ExtResource("8_vtaks")]
 position = Vector2(763, 353)
 
-[node name="Can" parent="." unique_id=916875688 instance=ExtResource("9_kvpfn")]
+[node name="Can" parent="." unique_id=916875688 groups=["item"] instance=ExtResource("9_kvpfn")]
 position = Vector2(475, 439)
 
-[node name="Can2" parent="." unique_id=237462666 instance=ExtResource("9_kvpfn")]
+[node name="Can2" parent="." unique_id=237462666 groups=["item"] instance=ExtResource("9_kvpfn")]
 position = Vector2(221, 481)
 
-[node name="Bananna4" parent="." unique_id=1294735070 instance=ExtResource("5_iywne")]
+[node name="Bananna4" parent="." unique_id=1294735070 groups=["item"] instance=ExtResource("5_iywne")]
 position = Vector2(668, 460)
 
-[node name="Bottle3" parent="." unique_id=1177109883 instance=ExtResource("8_vtaks")]
+[node name="Bottle3" parent="." unique_id=1177109883 groups=["item"] instance=ExtResource("8_vtaks")]
 position = Vector2(362, 465)
 
-[node name="Can3" parent="." unique_id=164774637 instance=ExtResource("9_kvpfn")]
+[node name="Can3" parent="." unique_id=164774637 groups=["item"] instance=ExtResource("9_kvpfn")]
 position = Vector2(468, 272)
 
-[node name="Can4" parent="." unique_id=1162540349 instance=ExtResource("9_kvpfn")]
+[node name="Can4" parent="." unique_id=1162540349 groups=["item"] instance=ExtResource("9_kvpfn")]
 position = Vector2(622, 93)
 
-[node name="Can5" parent="." unique_id=16154705 instance=ExtResource("9_kvpfn")]
+[node name="Can5" parent="." unique_id=16154705 groups=["item"] instance=ExtResource("9_kvpfn")]
 position = Vector2(785, 196)
 
-[node name="Can6" parent="." unique_id=447616634 instance=ExtResource("9_kvpfn")]
+[node name="Can6" parent="." unique_id=447616634 groups=["item"] instance=ExtResource("9_kvpfn")]
 position = Vector2(191, 315)

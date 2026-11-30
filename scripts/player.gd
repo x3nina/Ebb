@@ -1,6 +1,5 @@
 extends CharacterBody2D
 
-
 var last_direction = 0
 var selected_slot = 0
 var maxHP = 100
@@ -9,7 +8,11 @@ const WALK_SPEED = 400.0
 const DODGE_SPEED = 800.0
 const VERTICAL_ANGLE = 30.0  # degrees to each side of straight up/down
 
+var scroll_cooldown: float = 0
+var SCROLL_DELAY = 0.15 #number of ms before the user can scroll again
+
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
+@onready var player_interact_zone: Area2D = $InteractArea
 @onready var inventory = get_node("Inventory")
 
 var is_dodging: bool = false
@@ -41,36 +44,63 @@ func _physics_process(delta: float) -> void:
 
 	velocity = direction * WALK_SPEED
 	move_and_slide()
-	
-#handle player input (maybe Inputmap, i dont understand it currenlty and i'm to lazy too read it)
+#for mouse cooldown
+func _process(delta:float) -> void:
+	if scroll_cooldown > 0.0:
+		print(scroll_cooldown)
+		scroll_cooldown -= delta
+#handle player input (i understand InputMap now :) 
 func _input(event):
-	if event is InputEventKey and event.pressed and not event.echo:
-		var inventory_ui = get_tree().get_first_node_in_group("inventoryUI")
-		if Input.is_action_just_pressed("select_item1"):
-			selected_slot = 0
-		if Input.is_action_just_pressed("select_item2"):
-			selected_slot = 1
-		if Input.is_action_just_pressed("select_item3"):
-			selected_slot = 2
-		if Input.is_action_just_pressed("select_item4"):
-			selected_slot = 3
-		if Input.is_action_just_pressed("select_item5"):
-			selected_slot = 4
+	var inventory_ui = get_tree().get_first_node_in_group("inventoryUI")
+	if Input.is_action_just_pressed("select_item1"):
+		selected_slot = 0
+	if Input.is_action_just_pressed("select_item2"):
+		selected_slot = 1
+	if Input.is_action_just_pressed("select_item3"):
+		selected_slot = 2
+	if Input.is_action_just_pressed("select_item4"):
+		selected_slot = 3
+	if Input.is_action_just_pressed("select_item5"):
+		selected_slot = 4
 		
-		if Input.is_action_just_pressed("use_item"):
-			if(inventory.inventory_array[selected_slot] != null):
-				inventory.use_item(selected_slot,self)
+	if Input.is_action_just_pressed("use_item"):
+		if(inventory.inventory_array[selected_slot] != null):
+			inventory.use_item(selected_slot,self)
+	if Input.is_action_just_pressed("item_pickup"):
+		#check the surronding area around the player's area2D for items
+		#if we find an item then add it to the inventory
+		for body in player_interact_zone.get_overlapping_areas():
+			if body.is_in_group("item"):
+				#if item was able to be picked up destroy the item
+				if body.is_queued_for_deletion():
+					continue
+				if inventory.add_item(body.item):
+					body.queue_free()
+					break #add only one item at a time
+					
+				
 		
-		inventory_ui.select_item(selected_slot);
-		if Input.is_action_just_pressed("item_drop"):
-			#ignore input, if slot is null, otherwise game will go boom :(
-			if(inventory.inventory_array[selected_slot] != null):
-				inventory.drop_item(selected_slot,global_position)
-				print("drop item")
-		if Input.is_action_just_pressed("switch_itemleft"):
-			selected_slot = wrapi(selected_slot - 1,0,4)
-		if Input.is_action_just_pressed("switch_itemright"):
-			selected_slot = wrapi(selected_slot + 1, 0 , 4)
+	inventory_ui.select_item(selected_slot);
+	if Input.is_action_just_pressed("item_drop"):
+		#ignore input, if slot is null, otherwise game will go boom :(
+		if(inventory.inventory_array[selected_slot] != null):
+			inventory.drop_item(selected_slot,global_position)
+			print("drop item")
+			
+	#check if cooldown is over, before switching slots
+	if scroll_cooldown > 0.0:
+		return
+	if Input.is_action_just_pressed("switch_itemleft"):	
+		selected_slot = wrapi(selected_slot - 1,0,5)
+		#scroll cooldown, otherwise it will skip some slots
+		if event is InputEventMouseButton:
+			scroll_cooldown = SCROLL_DELAY
+			
+			
+	if Input.is_action_just_pressed("switch_itemright"):
+		selected_slot = wrapi(selected_slot + 1, 0 , 5)
+		if event is InputEventMouseButton:
+			scroll_cooldown = SCROLL_DELAY
 			
 	
 

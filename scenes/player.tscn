@@ -587,6 +587,9 @@ animations = [{
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vphp3"]
 size = Vector2(52, 69)
 
+[sub_resource type="CircleShape2D" id="CircleShape2D_vphp3"]
+radius = 26.0
+
 [node name="Player" type="CharacterBody2D" unique_id=392926411]
 z_index = 5
 collision_layer = 2
@@ -605,3 +608,9 @@ shape = SubResource("RectangleShape2D_vphp3")
 
 [node name="Inventory" type="Node" parent="." unique_id=623885869]
 script = ExtResource("3_dqkch")
+
+[node name="InteractArea" type="Area2D" parent="." unique_id=1918174591]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractArea" unique_id=285074184]
+position = Vector2(1, -37)
+shape = SubResource("CircleShape2D_vphp3")

@@ -10,7 +10,6 @@ heal_amount = 4
 item_ID = 4
 item_name = "apple"
 path_to_scene = "res://scenes/Apple.tscn"
-throwable = true
 metadata/_custom_type_script = "uid://cr3rme0xgvlev"
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_qoyyq"]
@@ -31,3 +30,4 @@ position = Vector2(0, 5)
 shape = SubResource("CircleShape2D_qoyyq")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="body_exited" from="." to="." method="_on_body_exited"]
