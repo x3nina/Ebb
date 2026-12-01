@@ -5,13 +5,13 @@ extends Node2D
 
 func _ready() -> void:
 	var world := {}
-	for x in 10:
-		for y in 8:
+	for x in 1000:
+		for y in 100:
 			world[Vector2i(x, y)] = BiomeData.Biome.GRASS
-	for x in range(3, 6):
-		for y in range(2, 5):
-			world[Vector2i(x, y)] = BiomeData.Biome.WHITE
-	world[Vector2i(8, 6)] = BiomeData.Biome.RED
+	#for x in range(3, 6):
+		#for y in range(2, 5):
+			#world[Vector2i(x, y)] = BiomeData.Biome.WHITE
+	#world[Vector2i(8, 6)] = BiomeData.Biome.RED
 	renderer.render_world(world)
 
 # claude-ov primer, kako nej bi world gen script uporablou dual grid (v glavnem samo klices render_world(world: Dictionary)):
