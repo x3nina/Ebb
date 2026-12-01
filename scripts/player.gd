@@ -73,7 +73,7 @@ func _input(event):
 				#avoid double pickups
 				if body.is_queued_for_deletion():
 					continue
-				if inventory.add_item(body.item):
+				if inventory.add_item(body.item,selected_slot):
 					#if item was able to be picked up destroy the item
 					body.queue_free()
 					break #add only one item at a time

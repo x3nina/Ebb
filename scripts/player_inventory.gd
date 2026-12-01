@@ -6,13 +6,20 @@ const MAX_SLOTS = 5
 var inventory_array: Array[Item] = [null, null, null, null, null]
 
 
-func add_item(item: Item) -> bool:
-	for i in inventory_array.size():
-		if inventory_array[i] == null:
-			inventory_array[i] = item
-			#update the inventory hotbar when a new item gets added
-			inventory_ui.update_inventory(i,item.item_ID)
-			return true
+func add_item(item: Item, slot_index: int) -> bool:
+	#put the item into the selected index:
+	if inventory_array[slot_index] == null:
+		inventory_array[slot_index] = item
+		inventory_ui.update_inventory(slot_index,item.item_ID)
+		return true
+	else:
+		#if the selected slot is not free, find first slot that is
+		for i in inventory_array.size():
+			if inventory_array[i] == null:
+				inventory_array[i] = item
+				#update the inventory hotbar when a new item gets added
+				inventory_ui.update_inventory(i,item.item_ID)
+				return true
 	print("inventory is full") 
 	return false
 	
