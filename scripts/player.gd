@@ -4,6 +4,7 @@ var selected_slot = 0
 var maxHP = 100
 var hp = maxHP
 var scroll_cooldown: float = 0
+var mouse_timer: float = 0
 
 const WALK_SPEED = 400.0
 const DODGE_SPEED = 800.0
@@ -11,8 +12,7 @@ const VERTICAL_ANGLE = 30.0  # degrees to each side of straight up/down
 const KNOCKBACK_SPEED = 300.0 # knockback when shooting
 const KNOCKBACK_DECAY = 1500.0
 const SCROLL_DELAY = 0.15 #number of ms before the user can scroll again
-
-
+const MOUSE_DELAY = 0.90 #mouse timer, dissappear the mouse again after some time
 
 
 
@@ -50,7 +50,6 @@ func _physics_process(delta: float) -> void:
 	var direction: Vector2 = Vector2.ZERO
 	if can_move:
 		direction = Input.get_vector("left", "right", "up", "down")
-
 	if direction != Vector2.ZERO and Input.is_action_just_pressed("dodge"):
 		start_dodge(direction)
 	elif is_aiming and not is_shooting and Input.is_action_just_pressed("shoot"):
@@ -65,6 +64,7 @@ func _physics_process(delta: float) -> void:
 			change_cursor(0)
 		else:
 			play_if_changed("walk_" + get_direction_name(direction))
+			change_cursor(0)
 
 	knockback = knockback.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
 	velocity = direction * WALK_SPEED + knockback
@@ -74,6 +74,13 @@ func _physics_process(delta: float) -> void:
 func _process(delta:float) -> void:
 	if scroll_cooldown > 0.0:
 		scroll_cooldown -= delta
+		
+	if mouse_timer > 0.0:
+		mouse_timer -= delta
+		if mouse_timer <= 0.0 && Input.mouse_mode == Input.MouseMode.MOUSE_MODE_VISIBLE:
+			#hide the mouse after some time when the player no longer moves it
+			Input.mouse_mode = Input.MOUSE_MODE_HIDDEN
+	
 
 #handle player input (i understand InputMap now :) 
 func _input(event):
@@ -128,6 +135,12 @@ func _input(event):
 		selected_slot = wrapi(selected_slot + 1, 0 , 5)
 		if event is InputEventMouseButton:
 			scroll_cooldown = SCROLL_DELAY
+	#mouse events
+	if event is InputEventMouseMotion:
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		mouse_timer = MOUSE_DELAY
+		
+		
 
 func heal(amount: int) -> void:
 	print(hp)
@@ -167,6 +180,8 @@ func start_shoot() -> void:
 	knockback = -shot_direction * KNOCKBACK_SPEED
 	animated_sprite.play("shoot_" + shoot_side)
 	arm_point.fire(shot_direction, shoot_side)
+	
+
 	
 func change_cursor(type: int):
 	var cursor_atlas = AtlasTexture.new()

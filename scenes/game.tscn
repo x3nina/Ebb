@@ -4,13 +4,13 @@
 [ext_resource type="Script" uid="uid://dxrm5ootq8e01" path="res://scripts/dual_grid_manager.gd" id="2_lnu2h"]
 [ext_resource type="Texture2D" uid="uid://da66p8lt38se4" path="res://assets/tiles_sprite.png" id="3_lbhrr"]
 [ext_resource type="Script" uid="uid://6vpmau2gu6c0" path="res://scripts/test_dual_grid.gd" id="4_lbhrr"]
-[ext_resource type="PackedScene" uid="uid://d03jffnkx4xnx" path="res://scenes/bannana.tscn" id="5_iywne"]
+[ext_resource type="PackedScene" uid="uid://d03jffnkx4xnx" path="res://scenes/banana.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://b2rdb3ooqbg2m" path="res://scenes/inventory_screen.tscn" id="6_p57ef"]
 [ext_resource type="PackedScene" uid="uid://bmgfgtbvyhb1p" path="res://scenes/enemy_test.tscn" id="6_vtaks"]
 [ext_resource type="PackedScene" uid="uid://b8qqby5ebiiym" path="res://scenes/Apple.tscn" id="7_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://nuf0mx1axldv" path="res://scenes/bottle.tscn" id="8_vtaks"]
 [ext_resource type="PackedScene" uid="uid://inlud6kq2kw2" path="res://scenes/can.tscn" id="9_kvpfn"]
-[ext_resource type="PackedScene" uid="uid://bdaytcb0a2nvi" path="res://scenes/currsor.tscn" id="11_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://bdaytcb0a2nvi" path="res://scenes/cursor.tscn" id="11_kvpfn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("3_lbhrr")
