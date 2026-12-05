@@ -1,7 +1,7 @@
 extends Marker2D
 # blood splatter vfx!!!!
-@export var offset_right := Vector2(7, -56)
-@export var offset_left := Vector2(11, -52)
+@export var offset_right := Vector2(7, -56) # coords roke ko aimas desno
+@export var offset_left := Vector2(11, -52) # coords roke ko aimas levo
 @export var splat_tilt := 0.05
 
 @onready var blood_fx: AnimatedSprite2D = $BloodFX

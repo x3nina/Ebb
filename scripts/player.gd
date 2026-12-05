@@ -1,13 +1,12 @@
 extends CharacterBody2D
 
-var last_direction = 0
 var selected_slot = 0
 var maxHP = 100
 var hp = maxHP
 const WALK_SPEED = 400.0
 const DODGE_SPEED = 800.0
 const VERTICAL_ANGLE = 30.0  # degrees to each side of straight up/down
-const KNOCKBACK_SPEED = 300.0
+const KNOCKBACK_SPEED = 300.0 # knockback when shooting
 const KNOCKBACK_DECAY = 1500.0
 
 var scroll_cooldown: float = 0
@@ -35,7 +34,6 @@ func _ready() -> void:
 	animated_sprite.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(delta: float) -> void:
-	# While dodging, ignore movement input and keep the locked direction
 	if is_dodging:
 		velocity = dodge_direction * DODGE_SPEED
 		move_and_slide()
