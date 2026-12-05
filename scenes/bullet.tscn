@@ -30,4 +30,5 @@ shape = SubResource("CircleShape2D_l5glv")
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=891949977]
 rect = Rect2(-54.999996, -59.999992, 122.499985, 97.499985)
 
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]

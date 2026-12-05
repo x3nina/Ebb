@@ -1,6 +1,15 @@
 [gd_scene format=3 uid="uid://bmgfgtbvyhb1p"]
 
+[ext_resource type="Script" uid="uid://bgg365cyesulo" path="res://scripts/enemy.gd" id="1_ainam"]
 [ext_resource type="Texture2D" uid="uid://be7cij7wpii33" path="res://assets/enemy_sprite.png" id="1_y7jog"]
+[ext_resource type="Script" uid="uid://5w0ouq3tmp4y" path="res://scripts/enemy_data.gd" id="2_mo2s0"]
+
+[sub_resource type="Resource" id="Resource_l5glv"]
+script = ExtResource("2_mo2s0")
+maxHP = 6
+damage = "3"
+texture = ExtResource("1_y7jog")
+metadata/_custom_type_script = "uid://5w0ouq3tmp4y"
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_y7jog"]
 atlas = ExtResource("1_y7jog")
@@ -40,6 +49,8 @@ animations = [{
 size = Vector2(91, 80)
 
 [node name="enemy_test" type="CharacterBody2D" unique_id=1195205679]
+script = ExtResource("1_ainam")
+data = SubResource("Resource_l5glv")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1084742378]
 sprite_frames = SubResource("SpriteFrames_lirxe")

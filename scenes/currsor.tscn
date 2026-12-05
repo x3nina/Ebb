@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bdaytcb0a2nvi"]
+
+[ext_resource type="Script" uid="uid://cjefw0ud07jdj" path="res://scripts/currsor.gd" id="1_vsx0t"]
+
+[node name="Currsor" type="Node2D" unique_id=102490698]
+script = ExtResource("1_vsx0t")

@@ -28,6 +28,8 @@ var is_shooting: bool = false
 var shoot_side: String = "right"
 var knockback: Vector2 = Vector2.ZERO
 
+var cursor_spritesheet = load("res://assets/cursors.png")
+
 func _ready() -> void:
 	var frames: SpriteFrames = animated_sprite.sprite_frames
 	for anim in frames.get_animation_names():
@@ -57,8 +59,10 @@ func _physics_process(delta: float) -> void:
 	elif not is_shooting:
 		if is_aiming:
 			play_if_changed("aim_" + get_aim_side())
+			change_cursor(1)
 		elif direction == Vector2.ZERO:
 			play_if_changed("idle")
+			change_cursor(0)
 		else:
 			play_if_changed("walk_" + get_direction_name(direction))
 
@@ -164,8 +168,15 @@ func start_shoot() -> void:
 	animated_sprite.play("shoot_" + shoot_side)
 	arm_point.fire(shot_direction, shoot_side)
 	
-	
-	
+func change_cursor(type: int):
+	var cursor_atlas = AtlasTexture.new()
+	cursor_atlas.atlas = cursor_spritesheet
+	# 0 => point, 1 => crosshair
+	if type == 0:
+		cursor_atlas.region = Rect2(0,0,32,32)
+	else:
+		cursor_atlas.region = Rect2(32,0,32,32)
+	Input.set_custom_mouse_cursor(cursor_atlas)
 
 func _on_animation_finished() -> void:
 	if animated_sprite.animation.begins_with("shoot_"):
