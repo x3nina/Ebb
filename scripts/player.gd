@@ -6,15 +6,13 @@ var hp = maxHP
 var scroll_cooldown: float = 0
 
 const WALK_SPEED = 400.0
+const RUN_SPEED = 650.0
+const RUN_ANIM_SPEED = 1.3 # sped up walk animation for running up and down
 const DODGE_SPEED = 800.0
 const VERTICAL_ANGLE = 30.0  # degrees to each side of straight up/down
 const KNOCKBACK_SPEED = 300.0 # knockback when shooting
 const KNOCKBACK_DECAY = 1500.0
 const SCROLL_DELAY = 0.15 #number of ms before the user can scroll again
-
-
-
-
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player_interact_zone: Area2D = $InteractArea
@@ -28,6 +26,8 @@ var is_shooting: bool = false
 var shoot_side: String = "right"
 var knockback: Vector2 = Vector2.ZERO
 
+var is_picking_up: bool = false
+
 var cursor_spritesheet = load("res://assets/cursors.png")
 
 func _ready() -> void:
@@ -40,12 +40,20 @@ func _ready() -> void:
 	animated_sprite.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(delta: float) -> void:
+	animated_sprite.speed_scale = 1.0
+
+	if is_picking_up:
+		velocity = Vector2.ZERO
+		move_and_slide()
+		return
+
 	if is_dodging:
 		velocity = dodge_direction * DODGE_SPEED
 		move_and_slide()
 		return
 
 	var is_aiming: bool = Input.is_action_pressed("aim")
+	var is_running: bool = Input.is_action_pressed("run")
 	var can_move: bool = not is_aiming and not is_shooting
 	var direction: Vector2 = Vector2.ZERO
 	if can_move:
@@ -55,7 +63,7 @@ func _physics_process(delta: float) -> void:
 		start_dodge(direction)
 	elif is_aiming and not is_shooting and Input.is_action_just_pressed("shoot"):
 		start_shoot()
-		
+
 	elif not is_shooting:
 		if is_aiming:
 			play_if_changed("aim_" + get_aim_side())
@@ -63,11 +71,19 @@ func _physics_process(delta: float) -> void:
 		elif direction == Vector2.ZERO:
 			play_if_changed("idle")
 			change_cursor(0)
+		elif is_running:
+			var dir_name: String = get_direction_name(direction)
+			if dir_name == "up" or dir_name == "down":
+				play_if_changed("walk_" + dir_name)
+				animated_sprite.speed_scale = RUN_ANIM_SPEED
+			else:
+				play_if_changed("run_" + dir_name)
 		else:
 			play_if_changed("walk_" + get_direction_name(direction))
 
+	var speed: float = RUN_SPEED if is_running else WALK_SPEED
 	knockback = knockback.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
-	velocity = direction * WALK_SPEED + knockback
+	velocity = direction * speed + knockback
 	move_and_slide()
 
 #for mouse cooldown
@@ -75,7 +91,7 @@ func _process(delta:float) -> void:
 	if scroll_cooldown > 0.0:
 		scroll_cooldown -= delta
 
-#handle player input (i understand InputMap now :) 
+#handle player input (i understand InputMap now :)
 func _input(event):
 	var inventory_ui = get_tree().get_first_node_in_group("inventoryUI")
 	if Input.is_action_just_pressed("select_item1"):
@@ -88,11 +104,11 @@ func _input(event):
 		selected_slot = 3
 	if Input.is_action_just_pressed("select_item5"):
 		selected_slot = 4
-		
+
 	if Input.is_action_just_pressed("use_item"):
 		if(inventory.inventory_array[selected_slot] != null):
 			inventory.use_item(selected_slot,self)
-	if Input.is_action_just_pressed("item_pickup"):
+	if Input.is_action_just_pressed("item_pickup") and not is_picking_up and not is_dodging and not is_shooting:
 		#check the surronding area around the player's area2D for items
 		#if we find an item then add it to the inventory
 		for body in player_interact_zone.get_overlapping_areas():
@@ -103,27 +119,25 @@ func _input(event):
 				if inventory.add_item(body.item):
 					#if item was able to be picked up destroy the item
 					body.queue_free()
+					start_pickup()
 					break #add only one item at a time
-					
-				
-		
+
 	inventory_ui.select_item(selected_slot);
 	if Input.is_action_just_pressed("item_drop"):
 		#ignore input, if slot is null, otherwise game will go boom :(
 		if(inventory.inventory_array[selected_slot] != null):
 			inventory.drop_item(selected_slot,global_position)
 			print("drop item")
-			
+
 	#check if cooldown is over, before switching slots
 	if scroll_cooldown > 0.0:
 		return
-	if Input.is_action_just_pressed("switch_itemleft"):	
+	if Input.is_action_just_pressed("switch_itemleft"):
 		selected_slot = wrapi(selected_slot - 1,0,5)
 		#scroll cooldown, otherwise it will skip some slots
 		if event is InputEventMouseButton:
 			scroll_cooldown = SCROLL_DELAY
-			
-			
+
 	if Input.is_action_just_pressed("switch_itemright"):
 		selected_slot = wrapi(selected_slot + 1, 0 , 5)
 		if event is InputEventMouseButton:
@@ -167,7 +181,12 @@ func start_shoot() -> void:
 	knockback = -shot_direction * KNOCKBACK_SPEED
 	animated_sprite.play("shoot_" + shoot_side)
 	arm_point.fire(shot_direction, shoot_side)
-	
+
+func start_pickup() -> void:
+	is_picking_up = true
+	knockback = Vector2.ZERO
+	animated_sprite.play("pickup")
+
 func change_cursor(type: int):
 	var cursor_atlas = AtlasTexture.new()
 	cursor_atlas.atlas = cursor_spritesheet
@@ -181,3 +200,5 @@ func change_cursor(type: int):
 func _on_animation_finished() -> void:
 	if animated_sprite.animation.begins_with("shoot_"):
 		is_shooting = false
+	elif animated_sprite.animation == "pickup":
+		is_picking_up = false
