@@ -7,6 +7,8 @@ var hp = maxHP
 const WALK_SPEED = 400.0
 const DODGE_SPEED = 800.0
 const VERTICAL_ANGLE = 30.0  # degrees to each side of straight up/down
+const KNOCKBACK_SPEED = 300.0
+const KNOCKBACK_DECAY = 1500.0
 
 var scroll_cooldown: float = 0
 var SCROLL_DELAY = 0.15 #number of ms before the user can scroll again
@@ -14,9 +16,14 @@ var SCROLL_DELAY = 0.15 #number of ms before the user can scroll again
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player_interact_zone: Area2D = $InteractArea
 @onready var inventory = get_node("Inventory")
+@onready var arm_point: Marker2D = $ArmPoint
 
 var is_dodging: bool = false
 var dodge_direction: Vector2 = Vector2.ZERO
+
+var is_shooting: bool = false
+var shoot_side: String = "right"
+var knockback: Vector2 = Vector2.ZERO
 
 func _ready() -> void:
 	var frames: SpriteFrames = animated_sprite.sprite_frames
@@ -25,6 +32,7 @@ func _ready() -> void:
 			var texture := frames.get_frame_texture(anim, i)
 			if texture is AtlasTexture:
 				texture.filter_clip = true
+	animated_sprite.animation_finished.connect(_on_animation_finished)
 
 func _physics_process(delta: float) -> void:
 	# While dodging, ignore movement input and keep the locked direction
@@ -33,21 +41,33 @@ func _physics_process(delta: float) -> void:
 		move_and_slide()
 		return
 
-	var direction: Vector2 = Input.get_vector("left", "right", "up", "down")
+	var is_aiming: bool = Input.is_action_pressed("aim")
+	var can_move: bool = not is_aiming and not is_shooting
+	var direction: Vector2 = Vector2.ZERO
+	if can_move:
+		direction = Input.get_vector("left", "right", "up", "down")
 
-	if direction == Vector2.ZERO:
-		animated_sprite.play("idle")
-	elif Input.is_action_just_pressed("dodge"):
+	if direction != Vector2.ZERO and Input.is_action_just_pressed("dodge"):
 		start_dodge(direction)
-	else:
-		animated_sprite.play("walk_" + get_direction_name(direction))
+	elif is_aiming and not is_shooting and Input.is_action_just_pressed("shoot"):
+		start_shoot()
+	elif not is_shooting:
+		if is_aiming:
+			play_if_changed("aim_" + get_aim_side())
+		elif direction == Vector2.ZERO:
+			play_if_changed("idle")
+		else:
+			play_if_changed("walk_" + get_direction_name(direction))
 
-	velocity = direction * WALK_SPEED
+	knockback = knockback.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
+	velocity = direction * WALK_SPEED + knockback
 	move_and_slide()
+
 #for mouse cooldown
 func _process(delta:float) -> void:
 	if scroll_cooldown > 0.0:
 		scroll_cooldown -= delta
+
 #handle player input (i understand InputMap now :) 
 func _input(event):
 	var inventory_ui = get_tree().get_first_node_in_group("inventoryUI")
@@ -101,8 +121,6 @@ func _input(event):
 		selected_slot = wrapi(selected_slot + 1, 0 , 5)
 		if event is InputEventMouseButton:
 			scroll_cooldown = SCROLL_DELAY
-			
-	
 
 func heal(amount: int) -> void:
 	print(hp)
@@ -113,10 +131,10 @@ func heal(amount: int) -> void:
 		hp = maxHP
 		return;
 	hp = newHP
-	
 
 func start_dodge(direction: Vector2) -> void:
 	is_dodging = true
+	knockback = Vector2.ZERO
 	dodge_direction = direction.normalized()
 	animated_sprite.play("dodge_" + get_direction_name(direction))
 	await animated_sprite.animation_finished
@@ -127,3 +145,22 @@ func get_direction_name(direction: Vector2) -> String:
 		return "down" if direction.y > 0 else "up"
 	else:
 		return "right" if direction.x > 0 else "left"
+
+func get_aim_side() -> String:
+	return "right" if get_global_mouse_position().x >= global_position.x else "left"
+
+func play_if_changed(anim_name: String) -> void:
+	if animated_sprite.animation != anim_name:
+		animated_sprite.play(anim_name)
+
+func start_shoot() -> void:
+	is_shooting = true
+	shoot_side = get_aim_side()
+	var shot_direction: Vector2 = (get_global_mouse_position() - global_position).normalized()
+	knockback = -shot_direction * KNOCKBACK_SPEED
+	animated_sprite.play("shoot_" + shoot_side)
+	arm_point.fire(shot_direction, shoot_side)
+
+func _on_animation_finished() -> void:
+	if animated_sprite.animation.begins_with("shoot_"):
+		is_shooting = false
