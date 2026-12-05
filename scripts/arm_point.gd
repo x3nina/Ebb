@@ -6,6 +6,8 @@ extends Marker2D
 
 @onready var blood_fx: AnimatedSprite2D = $BloodFX
 
+const BULLET = preload("res://scenes/bullet.tscn") #bullet scene
+
 func _ready() -> void:
 	blood_fx.visible = false
 	blood_fx.animation_finished.connect(func(): blood_fx.visible = false)
@@ -25,3 +27,10 @@ func fire(aim_dir: Vector2, side: String) -> void:
 	blood_fx.visible = true
 	blood_fx.frame = 0
 	blood_fx.play("splat")
+	
+	var bullet_instance = BULLET.instantiate()
+	get_tree().root.add_child(bullet_instance)
+	bullet_instance.global_position = global_position
+	bullet_instance.rotation = rotation
+	
+	

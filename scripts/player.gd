@@ -3,14 +3,18 @@ extends CharacterBody2D
 var selected_slot = 0
 var maxHP = 100
 var hp = maxHP
+var scroll_cooldown: float = 0
+
 const WALK_SPEED = 400.0
 const DODGE_SPEED = 800.0
 const VERTICAL_ANGLE = 30.0  # degrees to each side of straight up/down
 const KNOCKBACK_SPEED = 300.0 # knockback when shooting
 const KNOCKBACK_DECAY = 1500.0
+const SCROLL_DELAY = 0.15 #number of ms before the user can scroll again
 
-var scroll_cooldown: float = 0
-var SCROLL_DELAY = 0.15 #number of ms before the user can scroll again
+
+
+
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player_interact_zone: Area2D = $InteractArea
@@ -49,6 +53,7 @@ func _physics_process(delta: float) -> void:
 		start_dodge(direction)
 	elif is_aiming and not is_shooting and Input.is_action_just_pressed("shoot"):
 		start_shoot()
+		
 	elif not is_shooting:
 		if is_aiming:
 			play_if_changed("aim_" + get_aim_side())
@@ -158,6 +163,9 @@ func start_shoot() -> void:
 	knockback = -shot_direction * KNOCKBACK_SPEED
 	animated_sprite.play("shoot_" + shoot_side)
 	arm_point.fire(shot_direction, shoot_side)
+	
+	
+	
 
 func _on_animation_finished() -> void:
 	if animated_sprite.animation.begins_with("shoot_"):
