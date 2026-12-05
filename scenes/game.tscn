@@ -6,9 +6,11 @@
 [ext_resource type="Script" uid="uid://6vpmau2gu6c0" path="res://scripts/test_dual_grid.gd" id="4_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://d03jffnkx4xnx" path="res://scenes/bannana.tscn" id="5_iywne"]
 [ext_resource type="PackedScene" uid="uid://b2rdb3ooqbg2m" path="res://scenes/inventory_screen.tscn" id="6_p57ef"]
+[ext_resource type="PackedScene" uid="uid://bmgfgtbvyhb1p" path="res://scenes/enemy_test.tscn" id="6_vtaks"]
 [ext_resource type="PackedScene" uid="uid://b8qqby5ebiiym" path="res://scenes/Apple.tscn" id="7_0tnpc"]
 [ext_resource type="PackedScene" uid="uid://nuf0mx1axldv" path="res://scenes/bottle.tscn" id="8_vtaks"]
 [ext_resource type="PackedScene" uid="uid://inlud6kq2kw2" path="res://scenes/can.tscn" id="9_kvpfn"]
+[ext_resource type="PackedScene" uid="uid://bdaytcb0a2nvi" path="res://scenes/currsor.tscn" id="11_kvpfn"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("3_lbhrr")
@@ -108,6 +110,9 @@ position = Vector2(561, 364)
 [node name="Bottle" parent="." unique_id=870878273 groups=["item"] instance=ExtResource("8_vtaks")]
 position = Vector2(763, 353)
 
+[node name="enemy_test" parent="." unique_id=1195205679 instance=ExtResource("6_vtaks")]
+position = Vector2(800, 38)
+
 [node name="Can" parent="." unique_id=916875688 groups=["item"] instance=ExtResource("9_kvpfn")]
 position = Vector2(475, 439)
 
@@ -131,3 +136,17 @@ position = Vector2(785, 196)
 
 [node name="Can6" parent="." unique_id=447616634 groups=["item"] instance=ExtResource("9_kvpfn")]
 position = Vector2(191, 315)
+
+[node name="enemy_test2" parent="." unique_id=1175521940 instance=ExtResource("6_vtaks")]
+position = Vector2(906, 421)
+
+[node name="enemy_test3" parent="." unique_id=2114344624 instance=ExtResource("6_vtaks")]
+position = Vector2(118, 532)
+
+[node name="enemy_test4" parent="." unique_id=528764273 instance=ExtResource("6_vtaks")]
+position = Vector2(922, 255)
+
+[node name="enemy_test5" parent="." unique_id=176855194 instance=ExtResource("6_vtaks")]
+position = Vector2(547, 534)
+
+[node name="Currsor" parent="." unique_id=102490698 instance=ExtResource("11_kvpfn")]

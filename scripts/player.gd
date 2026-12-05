@@ -3,14 +3,18 @@ extends CharacterBody2D
 var selected_slot = 0
 var maxHP = 100
 var hp = maxHP
+var scroll_cooldown: float = 0
+
 const WALK_SPEED = 400.0
 const DODGE_SPEED = 800.0
 const VERTICAL_ANGLE = 30.0  # degrees to each side of straight up/down
 const KNOCKBACK_SPEED = 300.0 # knockback when shooting
 const KNOCKBACK_DECAY = 1500.0
+const SCROLL_DELAY = 0.15 #number of ms before the user can scroll again
 
-var scroll_cooldown: float = 0
-var SCROLL_DELAY = 0.15 #number of ms before the user can scroll again
+
+
+
 
 @onready var animated_sprite: AnimatedSprite2D = $AnimatedSprite2D
 @onready var player_interact_zone: Area2D = $InteractArea
@@ -23,6 +27,8 @@ var dodge_direction: Vector2 = Vector2.ZERO
 var is_shooting: bool = false
 var shoot_side: String = "right"
 var knockback: Vector2 = Vector2.ZERO
+
+var cursor_spritesheet = load("res://assets/cursors.png")
 
 func _ready() -> void:
 	var frames: SpriteFrames = animated_sprite.sprite_frames
@@ -49,11 +55,14 @@ func _physics_process(delta: float) -> void:
 		start_dodge(direction)
 	elif is_aiming and not is_shooting and Input.is_action_just_pressed("shoot"):
 		start_shoot()
+		
 	elif not is_shooting:
 		if is_aiming:
 			play_if_changed("aim_" + get_aim_side())
+			change_cursor(1)
 		elif direction == Vector2.ZERO:
 			play_if_changed("idle")
+			change_cursor(0)
 		else:
 			play_if_changed("walk_" + get_direction_name(direction))
 
@@ -158,6 +167,16 @@ func start_shoot() -> void:
 	knockback = -shot_direction * KNOCKBACK_SPEED
 	animated_sprite.play("shoot_" + shoot_side)
 	arm_point.fire(shot_direction, shoot_side)
+	
+func change_cursor(type: int):
+	var cursor_atlas = AtlasTexture.new()
+	cursor_atlas.atlas = cursor_spritesheet
+	# 0 => point, 1 => crosshair
+	if type == 0:
+		cursor_atlas.region = Rect2(0,0,32,32)
+	else:
+		cursor_atlas.region = Rect2(32,0,32,32)
+	Input.set_custom_mouse_cursor(cursor_atlas)
 
 func _on_animation_finished() -> void:
 	if animated_sprite.animation.begins_with("shoot_"):
